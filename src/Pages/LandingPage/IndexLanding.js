@@ -1,31 +1,21 @@
 import React from 'react'
 import NavBar from '../../Shared/NavBar'
-import LandingFirstNav from './LandingFirstNav'
+import LandingFirstNav from '../../Shared/LandingFirstNav'
 import ImageGrid from '../LandingPage/ImageGrid'
-import SwipeableTemporaryDrawer from './SwipeableTemporaryDrawer'
+import Footer from '../../Shared/Footer'
+
 
 const IndexLanding = () => {
 
 
-    const [state, setState] = React.useState({
-        right: false,
-    });
-    const toggleDrawer = (anchor, open) => (event) => {
-        if (event && event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-            return;
-        }
 
-        setState({ ...state, [anchor]: open });
-
-        console.log("props..........");
-
-    }
     return (
         <>
             <LandingFirstNav />
-            <NavBar toggleDrawer={toggleDrawer} state={state} setState={setState} />
+            <NavBar />
             <ImageGrid />
-            <SwipeableTemporaryDrawer toggleDrawer={toggleDrawer} state={state} setState={setState} />
+            <Footer />
+
         </>
     )
 }

@@ -9,6 +9,13 @@ const useStyles = makeStyles({
         width: '80%',
         marginLeft: '7%'
     },
+    rowMob: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        width: '100%',
+        padding: 10
+
+    },
     column: {
         flex: '20%',
         maxWidth: '24%',
@@ -46,7 +53,7 @@ const ImageGrid = () => {
 
     return (
         <div className={classes.center}>
-            <div className={classes.row}>
+            <div className={matches800 ? classes.rowMob : classes.row}>
                 <div className={matches600 ? classes.column600px : matches800 ? classes.column800px : classes.column}>
                     <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%" }} />
                     <img className={classes.columnImg} src="https://www.w3schools.com/w3images/wedding.jpg" style={{ width: "100%" }} />
