@@ -6,7 +6,7 @@ const useStyles = makeStyles({
     row: {
         display: 'flex',
         flexWrap: 'wrap',
-        width: '80%',
+        width: '65%',
         marginLeft: '7%'
     },
     rowMob: {
