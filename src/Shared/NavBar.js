@@ -7,7 +7,7 @@ import FormatListBulletedIcon from '@material-ui/icons/FormatListBulleted';
 import ShoppingBasketRoundedIcon from '@material-ui/icons/ShoppingBasketRounded';
 import userImg from '../Assets/ImageDefault.jpg'
 import useMediaQuery from '@material-ui/core/useMediaQuery';
-import SwipeableTemporaryDrawer from '../Pages/LandingPage/SwipeableTemporaryDrawer'
+import SwipeableTemporaryDrawer from './SwipeableTemporaryDrawer'
 const useStyles = makeStyles({
 
     center: {

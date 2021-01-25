@@ -2,15 +2,18 @@ import React from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import SwipeableDrawer from '@material-ui/core/SwipeableDrawer';
 import Divider from '@material-ui/core/Divider';
-import userImg from '../../Assets/ImageDefault.jpg'
+import userImg from '../Assets/ImageDefault.jpg'
 import PersonIcon from '@material-ui/icons/Person';
+import LocalAtmIcon from '@material-ui/icons/LocalAtm';
+import CreditCardIcon from '@material-ui/icons/CreditCard';
+import ShoppingBasketIcon from '@material-ui/icons/ShoppingBasket';
+import EventNoteSharpIcon from '@material-ui/icons/EventNoteSharp';
 const useStyles = makeStyles({
     list: {
         width: 250,
         backgroundColor: 'rgb(254, 0, 114)',
         height: '100vh',
         paddingTop: '20%',
-
 
     },
     fullList: {
@@ -23,9 +26,10 @@ const useStyles = makeStyles({
         flexDirection: 'column'
     },
     flexEvenly: {
-        display: 'flex',
-        justifyContent: 'space-evenly',
+        display: 'grid',
+        gridTemplateColumns: '1fr 3fr',
         alignItems: "center",
+        gap: 16,
         width: '100%',
         height: '7vh'
     }
@@ -65,26 +69,26 @@ export default function SwipeableTemporaryDrawer({ toggleDrawer, state, setState
                 <br />
                 <br />
                 <div className={classes.flexEvenly}>
-                    <PersonIcon style={{ color: 'white' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
+                    <PersonIcon style={{ color: 'white', justifySelf: 'end' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
                 </div>
                 <Divider style={{ width: '100%' }} />
                 <div className={classes.flexEvenly}>
-                    <PersonIcon style={{ color: 'white' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
+                    <LocalAtmIcon style={{ color: 'white', justifySelf: 'end' }} /> <span style={{ color: "white" }}>Dados Bancarios</span>
 
                 </div>
                 <Divider style={{ width: '100%' }} />
                 <div className={classes.flexEvenly}>
-                    <PersonIcon style={{ color: 'white' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
+                    <CreditCardIcon style={{ color: 'white', justifySelf: 'end' }} /> <span style={{ color: "white" }}>Carteira</span>
 
                 </div>
                 <Divider style={{ width: '100%' }} />
                 <div className={classes.flexEvenly}>
-                    <PersonIcon style={{ color: 'white' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
+                    <ShoppingBasketIcon style={{ color: 'white', justifySelf: 'end' }} /> <span style={{ color: "white" }}>Minhas Compras</span>
 
                 </div>
                 <Divider style={{ width: '100%' }} />
                 <div className={classes.flexEvenly}>
-                    <PersonIcon style={{ color: 'white' }} /> <span style={{ color: "white" }}>Informacaes Perssoais</span>
+                    <EventNoteSharpIcon style={{ color: 'white', justifySelf: 'end' }} /> <span style={{ color: "white" }}>Minhas Vendas</span>
 
                 </div>
                 <Divider style={{ width: '100%' }} />

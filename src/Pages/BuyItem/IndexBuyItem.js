@@ -7,12 +7,15 @@ import BuyItem from './BuyItem'
 
 const IndexBuyItem = () => {
     return (
-        <div>
-            <LandingFirstNav />
-            <NavBar />
-            <BuyItem />
+        <>
+            <div style={{ minHeight: "88vh" }}>
+                <LandingFirstNav />
+                <NavBar />
+                <BuyItem />
 
-        </div>
+            </div>
+            <Footer />
+        </>
     )
 }
 

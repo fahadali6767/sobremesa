@@ -7,13 +7,16 @@ import Profile from './Profile'
 
 const IndexProfile = () => {
     return (
-        <div>
-            <LandingFirstNav />
-            <NavBar />
-            <Profile />
-            <Footer />
+        <>
+            <div style={{ minHeight: "88vh" }}>
+                <LandingFirstNav />
+                <NavBar />
+                <Profile />
+                <Footer />
 
-        </div>
+            </div>
+            <Footer />
+        </>
     )
 }
 

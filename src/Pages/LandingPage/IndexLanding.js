@@ -11,11 +11,14 @@ const IndexLanding = () => {
 
     return (
         <>
-            <LandingFirstNav />
-            <NavBar />
-            <ImageGrid />
-            <Footer />
+            <div style={{ minHeight: "88vh" }}>
+                <LandingFirstNav />
+                <NavBar />
+                <ImageGrid />
 
+
+            </div>
+            <Footer />
         </>
     )
 }

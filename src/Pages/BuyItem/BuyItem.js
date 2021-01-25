@@ -37,8 +37,52 @@ const useStyles = makeStyles({
         alignItems: 'center',
         justifyContent: 'space-evenly',
 
-    }
+    },
+    arthmeticDivMob: {
+        marginTop: '2%',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-evenly',
+        marginBottom: '2%',
 
+    },
+    justifyCenter: {
+        justifySelf: "center"
+    },
+    borderRadius10: {
+        borderRadius: 10
+    },
+    gridItem2: {
+        justifySelf: "start", marginTop: 8, width: '100%'
+    },
+    gridItem2Mob: {
+        marginTop: 8, width: '100%'
+    },
+    productHeading: {
+        display: "flex", justifyContent: 'space-between', width: '70%'
+    },
+    productHeadingMob: {
+        display: "flex", justifyContent: 'space-between', width: '100%'
+    },
+    flex: {
+        display: 'flex'
+    },
+    starIconDiv: {
+        display: 'flex', alignItems: "center", marginTop: '8%'
+    },
+    starIconDivMob: {
+        display: 'flex', alignItems: "center", justifyContent: "flex-end", width: '100%'
+    },
+    userImgDIv: {
+        display: 'flex', justifyContent: "start", alignItems: "center"
+    },
+    removeAddIconDiv: {
+        justifySelf: 'start', width: '100%', display: 'flex', justifyContent: 'start', marginTop: '5%'
+    },
+    removeAddIconDivMob: {
+        display: 'flex', justifyContent: 'center', flexDirection: 'column', width: '100%', marginTop: '5%'
+    }
 })
 const BuyItem = () => {
     const classes = useStyles()
@@ -46,21 +90,21 @@ const BuyItem = () => {
     return (
         <div className={classes.center}>
             <div className={matchMob ? classes.rowMob : classes.row}>
-                <div style={{ justifySelf: "center" }}>
+                <div className={classes.justifyCenter}>
                     <div >
-                        <img style={{ borderRadius: 10 }} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={matchMob ? '100%' : '450px'} />
+                        <img className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={matchMob ? '100%' : '450px'} />
                     </div>
                     <div style={{ display: "flex", justifyContent: 'start', gap: 8, marginTop: 4 }}>
-                        <img style={{ borderRadius: 10 }} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
-                        <img style={{ borderRadius: 10 }} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
+                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
+                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
                     </div>
                 </div>
-                <div style={{ justifySelf: "start", marginTop: 8, width: '100%' }}>
-                    <div style={{ display: "flex", justifyContent: 'space-between', width: '70%' }}>
+                <div className={matchMob ? classes.gridItem2Mob : classes.gridItem2}>
+                    <div className={matchMob ? classes.productHeadingMob : classes.productHeading}>
                         <h1 >Gelinho natural</h1>
                         <h1 style={{ textAlign: 'center' }}>R$18</h1>
                     </div>
-                    <div style={{ display: 'flex' }}>
+                    <div className={classes.flex}>
                         <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
                         <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
                         <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
@@ -70,17 +114,17 @@ const BuyItem = () => {
                             +50
                         </div>
                     </div>
-                    <div style={{ display: 'flex', alignItems: "center", marginTop: '8%' }}>
+                    <div className={matchMob ? classes.starIconDivMob : classes.starIconDiv}>
                         <StarIcon style={{ color: 'rgb(254,178,0)' }} />
                         <span style={{ marginLeft: 2 }}>
                             4.8
                             </span>
                     </div>
                     <br />
-                    <span style={{ color: "gray" }}>Receita com frutas e leite, tudo natural e <br /> muito gostoso!</span>
+                    <span style={{ color: "gray" }}>Receita com frutas e leite, tudo natural e {!matchMob && <br />} muito gostoso!</span>
                     <br />
                     <br />
-                    <div style={{ display: 'flex', justifyContent: "start", alignItems: "center" }}>
+                    <div className={classes.userImgDIv}>
                         <img style={{ borderRadius: '50%' }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="50px" />
                         <div style={{ display: "flex", marginLeft: 10, flexDirection: 'column' }}>
                             <span style={{ color: "gray", fontSize: 14 }}>feito com carinho por </span>
@@ -89,9 +133,9 @@ const BuyItem = () => {
                     </div>
 
                     <div>
-                        <div style={{ justifySelf: 'start', width: '100%', display: 'flex', justifyContent: 'start', marginTop: '5%' }}>
+                        <div className={matchMob ? classes.removeAddIconDivMob : classes.removeAddIconDiv}>
 
-                            <div style={{ position: 'relative', right: '4%' }} className={classes.arthmeticDiv}>
+                            <div style={matchMob ? null : { position: 'relative', right: '4%' }} className={matchMob ? classes.arthmeticDivMob : classes.arthmeticDiv}>
                                 <div style={{ padding: 2, background: 'gray', borderRadius: '50%' }} className={classes.center}>
                                     <RemoveIcon style={{ color: 'white' }} />
                                 </div>
@@ -101,8 +145,8 @@ const BuyItem = () => {
                                     <AddIcon style={{ color: 'white' }} />
                                 </div>
                             </div>
-                            <Button variant="contained" color="secondary">
-                                ENCOMENDAR <span style={{ marginLeft: 14 }}>R$18</span>
+                            <Button style={{ display: 'flex', justifyContent: "space-evenly" }} variant="contained" color="secondary">
+                                <span>ENCOMENDAR </span><span style={matchMob ? null : { marginLeft: 14, width: '100%' }}>R$18</span>
                             </Button>
                         </div>
                     </div>

@@ -1,15 +1,19 @@
 import React from 'react'
+import Footer from '../../Shared/Footer'
 import LandingFirstNav from '../../Shared/LandingFirstNav'
 import NavBar from '../../Shared/NavBar'
 import AddItem from './AddItem'
 
 const Index = () => {
     return (
-        <div>
-            <LandingFirstNav />
-            <NavBar />
-            <AddItem />
-        </div>
+        <>
+            <div style={{ minHeight: "88vh" }}>
+                <LandingFirstNav />
+                <NavBar />
+                <AddItem />
+            </div>
+            <Footer />
+        </>
     )
 }
 

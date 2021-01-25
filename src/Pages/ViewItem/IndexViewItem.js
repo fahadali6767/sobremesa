@@ -6,12 +6,15 @@ import ViewItem from './ViewItem'
 
 const IndexViewItem = () => {
     return (
-        <div>
-            <LandingFirstNav />
-            <NavBar />
-            <ViewItem />
+        <>
+            <div style={{ minHeight: "88vh" }}>
+                <LandingFirstNav />
+                <NavBar />
+                <ViewItem />
 
-        </div>
+            </div>
+            <Footer />
+        </>
     )
 }
 
