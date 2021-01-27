@@ -12,7 +12,8 @@ const useStyles = makeStyles({
         minHeight: '60vh',
         marginTop: 4,
         position: "relative",
-        left: '8%'
+        left: '8%',
+
 
     },
     rowMob: {
@@ -45,7 +46,11 @@ const useStyles = makeStyles({
         display: 'flex', justifyContent: "start", width: '100%'
     },
     JustifyEnd: {
-        justifySelf: 'end'
+        justifySelf: 'end',
+        display: 'flex',
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        alignItems: 'flex-start'
     },
     gridItemSecond: {
         justifySelf: 'start', marginTop: 8
@@ -54,7 +59,7 @@ const useStyles = makeStyles({
         marginTop: 8
     },
     imgDiv: {
-        width: '60%', borderRadius: 10, position: "relative"
+        width: '100%', borderRadius: 10, position: "relative"
     },
     imgDivMob: {
         width: '100%', borderRadius: 10, position: "relative", marginTop: 10
@@ -78,11 +83,12 @@ const ViewItem = () => {
                     <span style={{ fontSize: 19 }}>Adicionar item/</span><span style={{ fontWeight: "bold", fontSize: 28 }}>Visualizer Item</span>
                 </div>
             </div>
+            <br />
             <div className={matchMob ? classes.rowMob : classes.row}>
 
                 <div className={classes.JustifyEnd}>
                     <div className={matchMob ? classes.imgDivMob : classes.imgDiv}>
-                        <img style={{ borderRadius: 10 }} src={"https://funcakes.com/content/uploads/2019/11/FunCakes-recept-mega-cupcake-taart-website-1-960x960-c-default.jpg"} alt="img" width="100%" />
+                        <img style={{ borderRadius: 10 }} src={"https://lh3.googleusercontent.com/proxy/nJb9ejpUhmNpLIj-6Hxqs00NSkfa7Bx2DYeFLt3S56sy7r5iHewwK_ePWZAZdx8V_N7H6bw0dH4VQ7arvXnHgApPQOziZSVyjfi3AaAJP9NSLa7aEQDJqC-40DfL5atfJZYZO9o"} alt="img" width="100%" />
                         <div style={{ position: 'absolute', top: 5, left: 5, color: "white", display: "flex", justifyContent: "center", alignItems: "center", padding: 4, borderRadius: '50%', backgroundColor: 'rgb(253,1,114)' }}>
                             <ClearIcon fontSize="large" />
                         </div>
@@ -99,7 +105,7 @@ const ViewItem = () => {
                     <span style={{ color: "gray" }}>18h - 20h &nbsp; &nbsp; 0.2km &nbsp; &nbsp;       Retirada</span>
                     <br />
                     <br />
-                    <br />
+
                     <span className={classes.description}>Receita com ingredients de qualidade e <br /> sempre frescos. Porcao ideal para uma <br /> pessoa  faca a sua encomada sobado <br /> a noite e dita de pa na jaca!</span><br />
                     <div className={matchMob ? classes.btnDivMob : classes.btnDiv}>
                         <Button style={{ width: '100%' }} variant="contained" color="secondary">
@@ -107,8 +113,6 @@ const ViewItem = () => {
                                 </Button>
                     </div>
                     <br />
-                    <br />
-
                     <div className={matchMob ? classes.editCompartilharDivMob : classes.editCompartilharDiv}>
                         <span style={{ color: "rgb(253,1,114)" }}>COMPARTILHAR</span>
                         <span style={{ color: "rgb(253,1,114)" }}>EDITAR</span>

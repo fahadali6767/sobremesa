@@ -12,7 +12,7 @@ const useStyles = makeStyles({
         alignItems: 'center',
     },
     subContainer: {
-        width: '70%',
+        width: 'calc(70% + 1rem)',
         left: '4%',
         zIndex: 100,
         position: 'relative',
@@ -27,17 +27,28 @@ const useStyles = makeStyles({
         alignItems: 'center',
         zIndex: 100,
         position: 'relative'
+    },
+    subContainer682px: {
+        width: '100%',
+        display: 'flex',
+        justifyContent: "center",
+        alignItems: 'center',
+        zIndex: 100,
+        position: 'relative',
+        marginTop: '8%'
+
     }
 
 });
 const LandingFirstNav = () => {
     const classes = useStyles()
 
-    const match800 = useMediaQuery('(max-width:800px)')
+    const match1200 = useMediaQuery('(max-width:1200px)')
+    const matchMob682 = useMediaQuery('(max-width:682px)')
 
     return (
         <div className={classes.root}>
-            <div className={match800 ? classes.subContainer800px : classes.subContainer}>
+            <div className={matchMob682 ? classes.subContainer682px : match1200 ? classes.subContainer800px : classes.subContainer}>
                 <span style={{ color: 'rgb(208,208,208)', fontSize: 18 }}>
                     Sua localizacao
                     <span style={{ marginLeft: 8, color: 'rgb(128,128,128)', fontSize: 18 }}>

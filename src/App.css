@@ -1,6 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
 body {
-  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif !important;
-}
-.MuiDrawer-paperAnchorRight {
-  background: rgb(254, 0, 114) !important;
+  font-family: 'Roboto', sans-serif;
 }

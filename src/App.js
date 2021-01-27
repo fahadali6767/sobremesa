@@ -1,12 +1,12 @@
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
-
 import Index from './Pages/AddItem/Index';
 import IndexBuyItem from './Pages/BuyItem/IndexBuyItem';
-
 import Error from './Pages/Error';
 import IndexLanding from './Pages/LandingPage/IndexLanding';
 import IndexProfile from './Pages/ProfilePage/IndexProfile';
 import IndexViewItem from './Pages/ViewItem/IndexViewItem';
+import './App.css'
+
 function App() {
   return (
     <Router>

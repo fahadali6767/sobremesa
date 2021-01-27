@@ -19,7 +19,6 @@ const useStyles = makeStyles({
     },
     rowMob: {
         display: 'grid',
-        width: '100%',
         gridTemplateColumns: '1fr',
 
 
@@ -92,11 +91,11 @@ const BuyItem = () => {
             <div className={matchMob ? classes.rowMob : classes.row}>
                 <div className={classes.justifyCenter}>
                     <div >
-                        <img className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={matchMob ? '100%' : '450px'} />
+                        <img className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={'100%'} />
                     </div>
                     <div style={{ display: "flex", justifyContent: 'start', gap: 8, marginTop: 4 }}>
-                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
-                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="80px" />
+                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
+                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
                     </div>
                 </div>
                 <div className={matchMob ? classes.gridItem2Mob : classes.gridItem2}>

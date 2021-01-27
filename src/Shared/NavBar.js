@@ -23,7 +23,7 @@ const useStyles = makeStyles({
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
-        left: '6%'
+        left: '7%'
     },
     subContainerMob: {
         width: "100%",
@@ -59,7 +59,12 @@ const useStyles = makeStyles({
     imgAbsoluteMob: {
         position: 'absolute',
         top: 5,
-        left: 5
+        left: 'calc(20% - 10px)'
+    },
+    imgAbsoluteMob682: {
+        position: 'absolute',
+        top: 5,
+        left: '50%'
     },
     iconDiv: {
         display: 'flex',
@@ -73,7 +78,7 @@ const useStyles = makeStyles({
 const NavBar = () => {
     const classes = useStyles()
     const matchMob = useMediaQuery('(max-width:800px)')
-    const matchMob450 = useMediaQuery('(max-width:450px)')
+    const matchMob450 = useMediaQuery('(max-width:682px)')
 
     const [state, setState] = React.useState({
         right: false,
@@ -91,7 +96,7 @@ const NavBar = () => {
     return (
         <div className={classes.center}>
             <div className={matchMob ? classes.subContainerMob : classes.subContainer}>
-                <img className={matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob450 ? '30px' : "60px"} />
+                <img className={matchMob450 ? classes.imgAbsoluteMob682 : matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob450 ? '30px' : "60px"} />
                 <div style={matchMob ? {
                     width: '100%',
                     gridRowStart: 2,

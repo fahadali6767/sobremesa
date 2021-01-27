@@ -19,11 +19,11 @@ const useStyles = makeStyles({
     column: {
         flex: '20%',
         maxWidth: '24%',
-        padding: '0 4px'
+        padding: '0 7px'
     },
 
     columnImg: {
-        marginTop: '8px',
+        marginTop: '10px',
         verticalAlign: 'middle',
         width: '100%'
     },
@@ -43,7 +43,7 @@ const useStyles = makeStyles({
     flex: {
         display: 'flex',
         position: "absolute",
-        bottom: 65
+        bottom: 55
     },
     starIconDiv: {
         display: 'flex', alignItems: "center",
@@ -53,10 +53,10 @@ const useStyles = makeStyles({
         position: 'absolute', width: '100%', display: "flex", justifyContent: 'space-between', position: "absolute", bottom: 0
     },
     rs: {
-        position: 'absolute', right: 5, bottom: 0, color: "white", fontSize: 18
+        position: 'absolute', right: 5, bottom: 2, color: "white", fontSize: 14, fontWeight: 'bold'
     },
     spanStar: {
-        marginLeft: 2, fontSize: 18, color: "white"
+        marginLeft: 2, fontSize: 14, color: "white", fontWeight: 'bold'
     }
 
 
@@ -77,12 +77,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
@@ -111,18 +111,18 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
                         <div className={classes.starAndDollar} >
                             <div className={classes.starIconDiv}>
-                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} fontSize="small" />
                                 <span className={classes.spanStar}>
                                     4.8
                             </span>
@@ -149,12 +149,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
@@ -171,12 +171,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
@@ -195,12 +195,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
@@ -217,12 +217,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
@@ -254,12 +254,12 @@ const ImageGrid = () => {
                     <div style={{ position: 'relative' }}>
                         <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
                         <div className={classes.flex}>
-                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                            <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 5, height: '25px', width: '25px', marginLeft: 110, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 +50
                         </div>
                         </div>
