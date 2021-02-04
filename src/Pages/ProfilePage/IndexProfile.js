@@ -12,7 +12,7 @@ const IndexProfile = () => {
                 <LandingFirstNav />
                 <NavBar />
                 <Profile />
-                <Footer />
+
 
             </div>
             <Footer />

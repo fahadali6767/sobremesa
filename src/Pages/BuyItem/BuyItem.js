@@ -91,11 +91,11 @@ const BuyItem = () => {
             <div className={matchMob ? classes.rowMob : classes.row}>
                 <div className={classes.justifyCenter}>
                     <div >
-                        <img className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={'100%'} />
+                        <img className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={'100%'} alt="img" />
                     </div>
                     <div style={{ display: "flex", justifyContent: 'start', gap: 8, marginTop: 4 }}>
-                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
-                        <img className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
+                        <img className={classes.borderRadius10} alt="img" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
+                        <img className={classes.borderRadius10} alt="img" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" />
                     </div>
                 </div>
                 <div className={matchMob ? classes.gridItem2Mob : classes.gridItem2}>
@@ -104,11 +104,11 @@ const BuyItem = () => {
                         <h1 style={{ textAlign: 'center' }}>R$18</h1>
                     </div>
                     <div className={classes.flex}>
-                        <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%' }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} alt="img" src="https://www.w3schools.com/howto/img_avatar.png" width="30px" />
                         <div style={{ position: 'absolute', height: '30px', width: '30px', marginLeft: 110, borderRadius: '50%', background: 'gray', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                             +50
                         </div>

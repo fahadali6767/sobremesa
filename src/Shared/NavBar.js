@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import logo from '../Assets/sobremesaLogo.png';
 import { makeStyles } from '@material-ui/core/styles';
 import SearchIcon from '@material-ui/icons/Search';
@@ -8,6 +8,9 @@ import ShoppingBasketRoundedIcon from '@material-ui/icons/ShoppingBasketRounded'
 import userImg from '../Assets/ImageDefault.jpg'
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import SwipeableTemporaryDrawer from './SwipeableTemporaryDrawer'
+import axiosUrl from '../BaseUrl/axiosBaseUrl'
+import SearchItem from '../Pages/LandingPage/SearchItem'
+
 const useStyles = makeStyles({
 
     center: {
@@ -40,7 +43,7 @@ const useStyles = makeStyles({
         paddingTop: 8,
         paddingBottom: 8,
         borderRadius: 5,
-        width: '50%',
+        width: '100%',
 
     },
     input: {
@@ -80,9 +83,39 @@ const NavBar = () => {
     const matchMob = useMediaQuery('(max-width:800px)')
     const matchMob450 = useMediaQuery('(max-width:682px)')
 
-    const [state, setState] = React.useState({
+    const widthChecker = matchMob ? '100%' : '50%';
+
+
+
+    const [state, setState] = useState({
         right: false,
     });
+
+    const [display, setDisplay] = useState(false)
+    const [tagData, setTagData] = useState([])
+    const [search, setSearch] = useState('');
+    const [searchArr, setSearchArr] = useState([]);
+    const wrapperRef = useRef(null);
+    const elementRef = useRef([]);
+    const dropDownTagsRef = useRef();
+
+
+    useEffect(() => {
+        axiosUrl.get('offer/tag').then(res => {
+
+            setTagData(res.data)
+        })
+    }, [])
+    useEffect(() => {
+        console.log("In effect6575");
+        window.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            window.removeEventListener("mousedown", handleClickOutside);
+        };
+    });
+
+
+
     const toggleDrawer = (anchor, open) => (event) => {
         if (event && event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
             return;
@@ -93,28 +126,96 @@ const NavBar = () => {
         console.log("props..........");
 
     }
+
+    const handleClickOutside = event => {
+        const { current: wrap } = wrapperRef;
+        if (wrap && !wrap.contains(event.target)) {
+            setDisplay(false);
+        }
+    };
+    const updateTextField = (element) => {
+        setSearch(element.name)
+        setSearchArr(arr => [...arr, element])
+        setDisplay(false);
+    }
+    const toTitleCase = (str) => {
+        if (str == undefined) return
+        return str.replace(
+            /\w\S*/g,
+            function (txt) {
+                return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
+            }
+        );
+    }
+    let counter = 0
+    const textChange = (e) => {
+
+        e.preventDefault()
+        let lengthOfRef = elementRef.current.length;
+
+        setDisplay(true)
+
+        setSearch(e.target.value)
+        // if (lengthOfRef < 0 || elementRef.current == null) return
+        // if (counter == -1) {
+        //     counter = 0
+        // } else {
+        //     if (counter > lengthOfRef) {
+        //         counter = lengthOfRef - 1
+        //     }
+        // }
+        // if (e.keyCode == 40 && counter < lengthOfRef - 1 && counter >= 0) {
+        //     elementRef.current[counter].focus()
+        //     counter++
+        // }
+        // if (e.keyCode == 38 && counter >= 0) {
+        //     elementRef.current[counter].focus()
+        //     counter--
+        // }
+
+    }
     return (
-        <div className={classes.center}>
-            <div className={matchMob ? classes.subContainerMob : classes.subContainer}>
-                <img className={matchMob450 ? classes.imgAbsoluteMob682 : matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob450 ? '30px' : "60px"} />
-                <div style={matchMob ? {
-                    width: '100%',
-                    gridRowStart: 2,
-                    gridRowEnd: 3,
-                    marginTop: 9
-                } : null} className={classes.inputDiv}>
-                    <input placeholder="Soblemesa Chocolate" className={classes.input} type="text" />
-                    <SearchIcon color="secondary" fontSize="large" />
-                </div>
-                <div style={matchMob ? { width: '100%' } : null} className={classes.iconDiv}>
-                    <MenuIcon style={{ color: "gray" }} fontSize="large" />
-                    <FormatListBulletedIcon style={{ color: "gray" }} fontSize="large" />
-                    <ShoppingBasketRoundedIcon style={{ color: "gray" }} fontSize="large" />
-                    <img onClick={toggleDrawer('right', true)} style={{ borderRadius: '50%' }} src={userImg} alt="img" width="60px" />
-                </div>
+        <>
+            <div ref={wrapperRef} className={classes.center}>
+                <div className={matchMob ? classes.subContainerMob : classes.subContainer}>
+                    <img className={matchMob450 ? classes.imgAbsoluteMob682 : matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob450 ? '30px' : "60px"} />
+                    <div style={{ display: "flex", justifyContent: "center", flexDirection: "column", width: widthChecker }}>
+                        <div style={matchMob ? {
+                            width: '100%',
+                            gridRowStart: 2,
+                            gridRowEnd: 3,
+                            marginTop: 9
+                        } : null} className={classes.inputDiv}>
+                            <input onClick={() => {
+                                setDisplay(!display)
+
+                            }} value={search} placeholder="Soblemesa Chocolate" className={classes.input} type="text" onChange={textChange} />
+                            <SearchIcon color="secondary" fontSize="large" />
+
+                        </div>
+                        {display && <div style={{
+                            position: "absolute", width: '210px',
+                            top: matchMob ? '22%' : '85%', zIndex: 1, background: "white", listStyle: "none", borderRadius: 10, boxShadow: "13px 10px 13px -9px rgba(0,0,0,0.66)",
+                            cursor: 'pointer', width: matchMob ? '85%' : '50%', padding: 10, maxHeight: '250px', overflow: "auto", scrollBehavior: "smooth"
+                        }}>
+                            {tagData.filter(({ name }) => name.indexOf(toTitleCase(search)) > -1).map((element, index) => {
+                                return <div ref={el => elementRef.current[index] = el} onClick={() => updateTextField(element)} key={index} style={{ fontWeight: "bold", display: "flex", marginTop: 2, marginBottom: 4 }} tabIndex="0">  <SearchIcon color="primary" fontSize="small" /><li style={{ marginLeft: 3 }}>{element.name}</li></div>
+                            })}
+                        </div>}
+                    </div>
+
+                    <div style={matchMob ? { width: '100%' } : null} className={classes.iconDiv}>
+                        <MenuIcon style={{ color: "gray" }} fontSize="large" />
+                        <FormatListBulletedIcon style={{ color: "gray" }} fontSize="large" />
+                        <ShoppingBasketRoundedIcon style={{ color: "gray" }} fontSize="large" />
+                        <img onClick={toggleDrawer('right', true)} style={{ borderRadius: '50%' }} src={userImg} alt="img" width="60px" />
+                    </div>
+                </div >
+                <SwipeableTemporaryDrawer toggleDrawer={toggleDrawer} state={state} setState={setState} />
+
             </div >
-            <SwipeableTemporaryDrawer toggleDrawer={toggleDrawer} state={state} setState={setState} />
-        </div>
+            <SearchItem searchItem={searchArr} setSearchArr={setSearchArr} />
+        </>
     )
 }
 
