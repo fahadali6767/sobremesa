@@ -1,6 +1,7 @@
 import { makeStyles } from '@material-ui/core'
-import React, { useState } from 'react'
-import CancelIcon from '@material-ui/icons/Cancel';
+import React, { useState, useEffect } from 'react'
+import ClearIcon from '@material-ui/icons/Clear';
+import { connect } from 'react-redux'
 const useStyles = makeStyles({
     container: {
         background: "rgb(253,1,114)",
@@ -26,25 +27,46 @@ const useStyles = makeStyles({
         alignItems: 'center'
     }
 })
-const SearchItem = ({ searchItem, setSearchArr }) => {
+const SearchItem = ({ searchArr, setSearchArr, search, setSearch, filter }) => {
     const classes = useStyles()
 
 
+    useEffect(() => {
+        let searchNames = searchArr.map(element => element.name)
+        filter(searchNames)
+    }, [searchArr])
+
     const handleRemoveItem = (e) => {
         const name = e.target.getAttribute("name")
-        setSearchArr(searchItem.filter(item => item.name !== name));
+        setSearchArr(searchArr.filter(item => item.name !== name));
         console.log("In Handle", e.target);
+
+        if (search.includes(name)) {
+            let newStr = search.replace(name, '')
+            setSearch(newStr)
+        }
+
     };
     return (
         <div className={classes.root}>
             <div className={classes.containerWidth}>
 
-                {searchItem?.length > 0 && searchItem.map((element, i) => <div key={i} className={classes.container}> {element.name}<CancelIcon style={{ padding: 10 }} onClick={handleRemoveItem} name={element.name} /></div>)}
+                {searchArr?.length > 0 && searchArr.map((element, i) => <div key={i} className={classes.container}> {element.name}<ClearIcon style={{ padding: 10 }} onClick={handleRemoveItem} name={element.name} /></div>)}
 
             </div>
 
         </div>
     )
 }
+const mapDispatchToProps = dispatch => {
+    return {
+        filter: (data) => {
+            dispatch({
+                type: 'Filter',
+                payload: data
+            })
+        }
+    }
+}
 
-export default SearchItem
+export default connect(null, mapDispatchToProps)(SearchItem)

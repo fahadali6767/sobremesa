@@ -95,15 +95,16 @@ const NavBar = () => {
     const [tagData, setTagData] = useState([])
     const [search, setSearch] = useState('');
     const [searchArr, setSearchArr] = useState([]);
+    const [searchItem, setSearchItem] = useState('');
     const wrapperRef = useRef(null);
-    const elementRef = useRef([]);
-    const dropDownTagsRef = useRef();
-
+    const dropDownTagsNamesArr = useRef([]);
+    let counter = 0
 
     useEffect(() => {
         axiosUrl.get('offer/tag').then(res => {
 
             setTagData(res.data)
+            dropDownTagsNamesArr.current = res.data.map(ele => ele.name)
         })
     }, [])
     useEffect(() => {
@@ -134,7 +135,17 @@ const NavBar = () => {
         }
     };
     const updateTextField = (element) => {
-        setSearch(element.name)
+        setSearchItem('')
+        let str = `${search} ${element.name} `;
+        let strNew = ''
+        let arr = str.split(' ');
+        for (let i = 0; i < arr.length; i++) {
+            console.log(arr[i].length)
+            if (arr[i].length >= 4 || dropDownTagsNamesArr.current.includes(arr[i])) {
+                strNew += `${arr[i]} `
+            }
+        }
+        setSearch(strNew)
         setSearchArr(arr => [...arr, element])
         setDisplay(false);
     }
@@ -147,15 +158,14 @@ const NavBar = () => {
             }
         );
     }
-    let counter = 0
+
     const textChange = (e) => {
-
-        e.preventDefault()
-        let lengthOfRef = elementRef.current.length;
-
+        e.preventDefault();
         setDisplay(true)
-
-        setSearch(e.target.value)
+        let searchIndividual = e.target.value
+        let lastIndex = searchIndividual.lastIndexOf(' ')
+        setSearchItem(searchIndividual.substring(lastIndex + 1))
+        setSearch(searchIndividual)
         // if (lengthOfRef < 0 || elementRef.current == null) return
         // if (counter == -1) {
         //     counter = 0
@@ -198,8 +208,8 @@ const NavBar = () => {
                             top: matchMob ? '22%' : '85%', zIndex: 1, background: "white", listStyle: "none", borderRadius: 10, boxShadow: "13px 10px 13px -9px rgba(0,0,0,0.66)",
                             cursor: 'pointer', width: matchMob ? '85%' : '50%', padding: 10, maxHeight: '250px', overflow: "auto", scrollBehavior: "smooth"
                         }}>
-                            {tagData.filter(({ name }) => name.indexOf(toTitleCase(search)) > -1).map((element, index) => {
-                                return <div ref={el => elementRef.current[index] = el} onClick={() => updateTextField(element)} key={index} style={{ fontWeight: "bold", display: "flex", marginTop: 2, marginBottom: 4 }} tabIndex="0">  <SearchIcon color="primary" fontSize="small" /><li style={{ marginLeft: 3 }}>{element.name}</li></div>
+                            {tagData.filter(({ name }) => name.indexOf(toTitleCase(searchItem)) > -1).map((element, index) => {
+                                return <div onClick={() => updateTextField(element)} key={index} style={{ fontWeight: "bold", display: "flex", marginTop: 2, marginBottom: 4 }} tabIndex="0">  <SearchIcon color="primary" fontSize="small" /><li style={{ marginLeft: 3 }}>{element.name}</li></div>
                             })}
                         </div>}
                     </div>
@@ -214,7 +224,7 @@ const NavBar = () => {
                 <SwipeableTemporaryDrawer toggleDrawer={toggleDrawer} state={state} setState={setState} />
 
             </div >
-            <SearchItem searchItem={searchArr} setSearchArr={setSearchArr} />
+            <SearchItem searchArr={searchArr} setSearchArr={setSearchArr} setSearch={setSearch} search={search} />
         </>
     )
 }

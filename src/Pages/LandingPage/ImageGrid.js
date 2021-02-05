@@ -1,14 +1,19 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { makeStyles } from '@material-ui/core/styles';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import StarIcon from '@material-ui/icons/Star';
 import SearchItem from './SearchItem';
+import axiosUrl from '../../BaseUrl/axiosBaseUrl';
+import { connect } from 'react-redux'
 const useStyles = makeStyles({
     row: {
         display: 'flex',
         flexWrap: 'wrap',
         width: '65%',
-        marginLeft: '7%'
+        marginLeft: '7%',
+
+
+
     },
     rowMob: {
         display: 'flex',
@@ -20,7 +25,9 @@ const useStyles = makeStyles({
     column: {
         flex: '20%',
         maxWidth: '24%',
-        padding: '0 7px'
+        padding: '0 7px',
+        flexGrow: 1
+
     },
 
     columnImg: {
@@ -32,6 +39,7 @@ const useStyles = makeStyles({
         display: 'flex',
         justifyContent: "center",
         alignItems: 'center',
+
     },
     column600px: {
         flex: '80%',
@@ -64,239 +72,214 @@ const useStyles = makeStyles({
 });
 
 
-const ImageGrid = () => {
+const ImageGrid = ({ searchArr }) => {
     const classes = useStyles()
     const matches600 = useMediaQuery('(max-width:600px)');
     const matches800 = useMediaQuery('(max-width:1040px)');
+    const [state, setState] = useState([])
+
+    useEffect(() => {
+        axiosUrl.get('/offer/q').then(res => {
+            setState(res.data)
+
+        })
+
+    }, [])
+    useEffect(() => {
+        console.log(searchArr, "searchArr")
+        let filterState = state.filter(element => {
+            console.log("element.tags", element.tags);
+            for (let i = 0; i < searchArr.length - 1; i++) {
+                console.log(searchArr[i], "searchArr[i]");
+                if (element.tags.includes(searchArr[i])) {
+                    console.log("IN If Includes");
+                    return element
+                }
+            }
+
+        })
+        console.log(filterState, "filterState");
+        setState(filterState)
+    }, [searchArr])
+
+    const flexFunction = () => {
+        return state.map((res, index) => {
+            if (index >= 10) return null
+            return (
+
+                <div style={{ position: 'relative' }}>
+                    <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
+                    {index % 2 == 0 && <div className={classes.flex}>
+                        <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                            {res.numberOfPeople}
+                        </div>
+                    </div>
+                    }
+                    <div className={classes.starAndDollar} >
+                        <div className={classes.starIconDiv}>
+                            <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                            <span className={classes.spanStar}>
+                                4.8
+                           </span>
+                        </div>
+                        <span className={classes.rs} >R${res.price}</span>
+                    </div>
+                </div>
 
 
+
+
+            )
+        })
+    }
+    const flexFunction2 = () => {
+        return state.map((res, index) => {
+            if (index >= 20) return null
+            if (index >= 11) {
+                return (
+
+                    <div style={{ position: 'relative' }}>
+                        <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
+                        {index % 2 == 1 && <div className={classes.flex}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                                {res.numberOfPeople}
+                            </div>
+                        </div>
+                        }
+                        <div className={classes.starAndDollar} >
+                            <div className={classes.starIconDiv}>
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <span className={classes.spanStar}>
+                                    4.8
+                           </span>
+                            </div>
+                            <span className={classes.rs} >R${res.price}</span>
+                        </div>
+                    </div>
+
+
+
+
+                )
+            }
+        })
+    }
+    const flexFunction3 = () => {
+        return state.map((res, index) => {
+            if (index >= 30) return null
+            if (index >= 21) {
+                return (
+
+                    <div style={{ position: 'relative' }}>
+                        <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
+                        {index % 2 == 0 && <div className={classes.flex}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                                {res.numberOfPeople}
+                            </div>
+                        </div>
+                        }
+                        <div className={classes.starAndDollar} >
+                            <div className={classes.starIconDiv}>
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <span className={classes.spanStar}>
+                                    4.8
+                           </span>
+                            </div>
+                            <span className={classes.rs} >R${res.price}</span>
+                        </div>
+                    </div>
+
+
+
+
+                )
+            }
+        })
+    }
+    const flexFunction4 = () => {
+        return state.map((res, index) => {
+
+            if (index >= 31) {
+                return (
+
+                    <div style={{ position: 'relative' }}>
+                        <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
+                        {index % 2 == 0 && <div className={classes.flex}>
+                            <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                                {res.numberOfPeople}
+                            </div>
+                        </div>
+                        }
+                        <div className={classes.starAndDollar} >
+                            <div className={classes.starIconDiv}>
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <span className={classes.spanStar}>
+                                    4.8
+                           </span>
+                            </div>
+                            <span className={classes.rs} >R${res.price}</span>
+                        </div>
+                    </div>
+
+
+
+
+                )
+            }
+        })
+    }
 
     return (
         <>
 
             <div className={classes.center}>
                 <div className={matches800 ? classes.rowMob : classes.row}>
+
                     <div className={matches600 ? classes.column600px : matches800 ? classes.column800px : classes.column}>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/wedding.jpg" style={{ width: "100%" }} />
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} fontSize="small" />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-
-
+                        {flexFunction()}
                     </div>
                     <div className={matches600 ? classes.column600px : matches800 ? classes.column800px : classes.column}>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/wedding.jpg" style={{ width: "100%" }} />
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
+                        {flexFunction2()}
                     </div>
                     <div className={matches600 ? classes.column600px : matches800 ? classes.column800px : classes.column}>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-
+                        {flexFunction3()}
                     </div>
                     <div className={matches600 ? classes.column600px : matches800 ? classes.column800px : classes.column}>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/wedding.jpg" style={{ width: "100%" }} />
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/rocks.jpg" style={{ width: "100%", borderRadius: 10 }} />
-                            <div className={classes.flex}>
-                                <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 22 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 44 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 66 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 88 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                                <div style={{ position: 'absolute', top: 5, height: '25px', width: '25px', marginLeft: 110, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
-                                    +50
-                        </div>
-                            </div>
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-                        <div style={{ position: 'relative' }}>
-                            <img className={classes.columnImg} src="https://www.w3schools.com/w3images/wedding.jpg" style={{ width: "100%" }} />
-                            <div className={classes.starAndDollar} >
-                                <div className={classes.starIconDiv}>
-                                    <StarIcon style={{ color: 'rgb(254,178,0)' }} />
-                                    <span className={classes.spanStar}>
-                                        4.8
-                            </span>
-                                </div>
-                                <span className={classes.rs} >R$18</span>
-                            </div>
-                        </div>
-
-
+                        {flexFunction4()}
                     </div>
+
+
 
                 </div>
 
-            </div>
+            </div >
         </>
     )
 }
 
-export default ImageGrid
+const mapStateToProps = state => {
+    return {
+        searchArr: state
+    }
+}
+export default connect(mapStateToProps)(ImageGrid)
