@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { makeStyles } from '@material-ui/core/styles';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import StarIcon from '@material-ui/icons/Star';
@@ -77,37 +77,44 @@ const ImageGrid = ({ searchArr }) => {
     const matches600 = useMediaQuery('(max-width:600px)');
     const matches800 = useMediaQuery('(max-width:1040px)');
     const [state, setState] = useState([])
-
+    let dataRef = useRef([])
     useEffect(() => {
         axiosUrl.get('/offer/q').then(res => {
             setState(res.data)
+            dataRef.current = res.data
 
         })
 
     }, [])
-    useEffect(() => {
-        console.log(searchArr, "searchArr")
-        let filterState = state.filter(element => {
-            console.log("element.tags", element.tags);
-            for (let i = 0; i < searchArr.length - 1; i++) {
-                console.log(searchArr[i], "searchArr[i]");
-                if (element.tags.includes(searchArr[i])) {
-                    console.log("IN If Includes");
-                    return element
-                }
-            }
 
-        })
-        console.log(filterState, "filterState");
-        setState(filterState)
+    const stateUpdated = async (index) => {
+        return await setState(dataRef)
+    }
+    useEffect(() => {
+
+
+        if (searchArr.length == 0) {
+            setState(dataRef.current)
+        } else {
+
+            let filterState = dataRef.current.filter(element => {
+                let checker = element.tags.some(element => {
+                    return searchArr.includes(element)
+                })
+                if (checker) return element
+            })
+            setState(filterState)
+        }
+
     }, [searchArr])
+
 
     const flexFunction = () => {
         return state.map((res, index) => {
-            if (index >= 10) return null
+            if (index >= 12) return null
             return (
 
-                <div style={{ position: 'relative' }}>
+                <div style={{ position: 'relative', minHeight: "100px" }}>
                     <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                     {index % 2 == 0 && <div className={classes.flex}>
                         <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
@@ -139,11 +146,11 @@ const ImageGrid = ({ searchArr }) => {
     }
     const flexFunction2 = () => {
         return state.map((res, index) => {
-            if (index >= 20) return null
-            if (index >= 11) {
+            if (index >= 24) return null
+            if (index >= 13) {
                 return (
 
-                    <div style={{ position: 'relative' }}>
+                    <div style={{ position: 'relative', minHeight: "100px" }}>
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                         {index % 2 == 1 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
@@ -176,11 +183,11 @@ const ImageGrid = ({ searchArr }) => {
     }
     const flexFunction3 = () => {
         return state.map((res, index) => {
-            if (index >= 30) return null
-            if (index >= 21) {
+            if (index >= 36) return null
+            if (index >= 25) {
                 return (
 
-                    <div style={{ position: 'relative' }}>
+                    <div style={{ position: 'relative', minHeight: "100px" }}>
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                         {index % 2 == 0 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
@@ -214,10 +221,10 @@ const ImageGrid = ({ searchArr }) => {
     const flexFunction4 = () => {
         return state.map((res, index) => {
 
-            if (index >= 31) {
+            if (index >= 37) {
                 return (
 
-                    <div style={{ position: 'relative' }}>
+                    <div style={{ position: 'relative', minHeight: "100px" }}>
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                         {index % 2 == 0 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />

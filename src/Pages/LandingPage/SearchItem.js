@@ -27,24 +27,30 @@ const useStyles = makeStyles({
         alignItems: 'center'
     }
 })
-const SearchItem = ({ searchArr, setSearchArr, search, setSearch, filter }) => {
+const SearchItem = ({ inputRef, searchArr, setSearchArr, search, setSearch, filter }) => {
     const classes = useStyles()
 
 
     useEffect(() => {
         let searchNames = searchArr.map(element => element.name)
         filter(searchNames)
+        if (searchArr.length == 0) {
+            inputRef.current.value = ''
+            inputRef.current.blur()
+        }
     }, [searchArr])
 
     const handleRemoveItem = (e) => {
         const name = e.target.getAttribute("name")
         setSearchArr(searchArr.filter(item => item.name !== name));
-        console.log("In Handle", e.target);
+
 
         if (search.includes(name)) {
             let newStr = search.replace(name, '')
             setSearch(newStr)
         }
+        console.log(searchArr, "searchArr::::::::::::::");
+
 
     };
     return (

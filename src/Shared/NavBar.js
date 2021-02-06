@@ -97,6 +97,7 @@ const NavBar = () => {
     const [searchArr, setSearchArr] = useState([]);
     const [searchItem, setSearchItem] = useState('');
     const wrapperRef = useRef(null);
+    const inputRef = useRef(null);
     const dropDownTagsNamesArr = useRef([]);
     let counter = 0
 
@@ -108,7 +109,6 @@ const NavBar = () => {
         })
     }, [])
     useEffect(() => {
-        console.log("In effect6575");
         window.addEventListener("mousedown", handleClickOutside);
         return () => {
             window.removeEventListener("mousedown", handleClickOutside);
@@ -124,7 +124,7 @@ const NavBar = () => {
 
         setState({ ...state, [anchor]: open });
 
-        console.log("props..........");
+
 
     }
 
@@ -140,7 +140,6 @@ const NavBar = () => {
         let strNew = ''
         let arr = str.split(' ');
         for (let i = 0; i < arr.length; i++) {
-            console.log(arr[i].length)
             if (arr[i].length >= 4 || dropDownTagsNamesArr.current.includes(arr[i])) {
                 strNew += `${arr[i]} `
             }
@@ -199,7 +198,7 @@ const NavBar = () => {
                             <input onClick={() => {
                                 setDisplay(!display)
 
-                            }} value={search} placeholder="Soblemesa Chocolate" className={classes.input} type="text" onChange={textChange} />
+                            }} ref={inputRef} value={search} placeholder="Soblemesa Chocolate" className={classes.input} type="text" onChange={textChange} />
                             <SearchIcon color="secondary" fontSize="large" />
 
                         </div>
@@ -224,7 +223,7 @@ const NavBar = () => {
                 <SwipeableTemporaryDrawer toggleDrawer={toggleDrawer} state={state} setState={setState} />
 
             </div >
-            <SearchItem searchArr={searchArr} setSearchArr={setSearchArr} setSearch={setSearch} search={search} />
+            <SearchItem inputRef={inputRef} searchArr={searchArr} setSearchArr={setSearchArr} setSearch={setSearch} search={search} />
         </>
     )
 }
