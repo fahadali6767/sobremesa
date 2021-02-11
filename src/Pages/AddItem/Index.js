@@ -1,3 +1,4 @@
+import { useMediaQuery } from '@material-ui/core'
 import React from 'react'
 import Footer from '../../Shared/Footer'
 import LandingFirstNav from '../../Shared/LandingFirstNav'
@@ -5,9 +6,11 @@ import NavBar from '../../Shared/NavBar'
 import AddItem from './AddItem'
 
 const Index = () => {
+    const matchMob = useMediaQuery('(max-width:800px)')
+
     return (
         <>
-            <div style={{ minHeight: "88vh" }}>
+            <div style={matchMob ? { minHeight: "88vh" } : { minHeight: "88vh", position: "relative", top: -35 }}>
                 <LandingFirstNav />
                 <NavBar />
                 <AddItem />

@@ -52,20 +52,21 @@ const useStyles = makeStyles({
     flex: {
         display: 'flex',
         position: "absolute",
-        bottom: 55
+        bottom: 55,
+        left: 10
     },
     starIconDiv: {
         display: 'flex', alignItems: "center",
         position: "absolute", bottom: 0
     },
     starAndDollar: {
-        width: '100%', display: "flex", justifyContent: 'space-between', position: "absolute", bottom: 0
+        padding: 10, width: '90%', display: "flex", justifyContent: 'space-between', position: "absolute", bottom: 5
     },
     rs: {
-        position: 'absolute', right: 5, bottom: 2, color: "white", fontSize: 14, fontWeight: 'bold'
+        position: 'absolute', right: 10, bottom: 2, color: "white", fontSize: 14, fontWeight: 'bold'
     },
     spanStar: {
-        marginLeft: 2, fontSize: 14, color: "white", fontWeight: 'bold'
+        marginLeft: 4, fontSize: 14, color: "white", fontWeight: 'bold', marginBottom: -3
     }
 
 
@@ -87,9 +88,7 @@ const ImageGrid = ({ searchArr }) => {
 
     }, [])
 
-    const stateUpdated = async (index) => {
-        return await setState(dataRef)
-    }
+
     useEffect(() => {
 
 
@@ -118,18 +117,18 @@ const ImageGrid = ({ searchArr }) => {
                     <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                     {index % 2 == 0 && <div className={classes.flex}>
                         <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                        <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 16 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 32 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 48 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 64 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                        <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 80, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                             {res.numberOfPeople}
                         </div>
                     </div>
                     }
                     <div className={classes.starAndDollar} >
                         <div className={classes.starIconDiv}>
-                            <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                            <StarIcon style={{ color: 'rgb(254,178,0)' }} fontSize="small" />
                             <span className={classes.spanStar}>
                                 4.8
                            </span>
@@ -152,20 +151,20 @@ const ImageGrid = ({ searchArr }) => {
 
                     <div style={{ position: 'relative', minHeight: "100px" }}>
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
-                        {index % 2 == 1 && <div className={classes.flex}>
+                        {index % 2 == 0 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 16 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 32 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 48 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 64 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 80, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 {res.numberOfPeople}
                             </div>
                         </div>
                         }
                         <div className={classes.starAndDollar} >
                             <div className={classes.starIconDiv}>
-                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} fontSize="small" />
                                 <span className={classes.spanStar}>
                                     4.8
                            </span>
@@ -191,18 +190,18 @@ const ImageGrid = ({ searchArr }) => {
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
                         {index % 2 == 0 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 16 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 32 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 48 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 64 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 80, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 {res.numberOfPeople}
                             </div>
                         </div>
                         }
                         <div className={classes.starAndDollar} >
                             <div className={classes.starIconDiv}>
-                                <StarIcon style={{ color: 'rgb(254,178,0)' }} />
+                                <StarIcon style={{ color: 'rgb(254,178,0)' }} fontSize="small" />
                                 <span className={classes.spanStar}>
                                     4.8
                            </span>
@@ -226,13 +225,13 @@ const ImageGrid = ({ searchArr }) => {
 
                     <div style={{ position: 'relative', minHeight: "100px" }}>
                         <img className={classes.columnImg} src={res.cover.url} style={{ width: "100%", borderRadius: 10 }} />
-                        {index % 2 == 0 && <div className={classes.flex}>
+                        {index % 2 == 1 && <div className={classes.flex}>
                             <img style={{ position: 'absolute', borderRadius: '50%' }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 18 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 36 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 54 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 72 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
-                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 90, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 16 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 32 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 48 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <img style={{ position: 'absolute', borderRadius: '50%', marginLeft: 64 }} src="https://www.w3schools.com/howto/img_avatar.png" width="25px" />
+                            <div style={{ position: 'absolute', top: 3, height: '25px', width: '25px', marginLeft: 80, borderRadius: '50%', background: 'black', color: "lightgrey", display: 'flex', justifyContent: 'center', alignItems: 'center', fontSize: 11 }}>
                                 {res.numberOfPeople}
                             </div>
                         </div>
@@ -258,7 +257,7 @@ const ImageGrid = ({ searchArr }) => {
 
     return (
         <>
-
+            {!matches800 && <br />}
             <div className={classes.center}>
                 <div className={matches800 ? classes.rowMob : classes.row}>
 

@@ -24,7 +24,7 @@ const useStyles = makeStyles({
     subContainer: {
         width: "70%",
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         position: 'relative',
         left: '7%'
     },
@@ -33,7 +33,7 @@ const useStyles = makeStyles({
         display: 'grid',
         gridTemplateColumns: '1fr ',
         padding: 10,
-        marginTop: 10
+
 
     },
     inputDiv: {
@@ -57,7 +57,8 @@ const useStyles = makeStyles({
     },
     imgRelative: {
         position: 'relative',
-        top: -28
+        top: 5
+
     },
     imgAbsoluteMob: {
         position: 'absolute',
@@ -187,7 +188,7 @@ const NavBar = () => {
         <>
             <div ref={wrapperRef} className={classes.center}>
                 <div className={matchMob ? classes.subContainerMob : classes.subContainer}>
-                    <img className={matchMob450 ? classes.imgAbsoluteMob682 : matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob450 ? '30px' : "60px"} />
+                    <img className={matchMob450 ? classes.imgAbsoluteMob682 : matchMob ? classes.imgAbsoluteMob : classes.imgRelative} src={logo} alt="Logo" width={matchMob ? '30px' : "65px"} />
                     <div style={{ display: "flex", justifyContent: "center", flexDirection: "column", width: widthChecker }}>
                         <div style={matchMob ? {
                             width: '100%',

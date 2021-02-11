@@ -5,7 +5,7 @@ import { connect } from 'react-redux'
 const useStyles = makeStyles({
     container: {
         background: "rgb(253,1,114)",
-        padding: '4px 25px',
+        padding: '2px 20px',
         color: "white",
         display: 'inline-flex',
         borderRadius: "25px",

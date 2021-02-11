@@ -1,10 +1,15 @@
 import React from 'react'
 import { makeStyles } from '@material-ui/core/styles';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
-const useStyles = makeStyles({
+const useStyles = makeStyles(theme => ({
     root: {
         padding: 15,
-
+        position: 'relative',
+        top: 30,
+    },
+    root800: {
+        paddingTop: 15,
+        position: 'relative',
     },
     center: {
         display: 'flex',
@@ -39,15 +44,16 @@ const useStyles = makeStyles({
 
     }
 
-});
+}));
 const LandingFirstNav = () => {
     const classes = useStyles()
 
     const match1200 = useMediaQuery('(max-width:1200px)')
     const matchMob682 = useMediaQuery('(max-width:682px)')
+    const matchMob800 = useMediaQuery('(max-width:800px)')
 
     return (
-        <div className={classes.root}>
+        <div className={matchMob800 ? classes.root800 : classes.root}>
             <div className={matchMob682 ? classes.subContainer682px : match1200 ? classes.subContainer800px : classes.subContainer}>
                 <span style={{ color: 'rgb(208,208,208)', fontSize: 18 }}>
                     Sua localizacao
@@ -57,7 +63,7 @@ const LandingFirstNav = () => {
                         mudar</span>
                 </span>
             </div>
-        </div>
+        </div >
 
     )
 }
