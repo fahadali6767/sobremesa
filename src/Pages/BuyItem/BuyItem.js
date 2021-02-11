@@ -7,6 +7,7 @@ import AddIcon from '@material-ui/icons/Add';
 import Button from '@material-ui/core/Button'
 import { CarouselProvider, Slider, Slide, Dot, ImageWithZoom } from 'pure-react-carousel';
 import 'pure-react-carousel/dist/react-carousel.es.css';
+import Modal from '@material-ui/core/Modal';
 const useStyles = makeStyles({
     row: {
         display: 'grid',
@@ -91,9 +92,45 @@ const useStyles = makeStyles({
         }
     }
 })
+const productImg = [
+    {
+        id: 1,
+        img: 'https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg'
+    },
+    {
+        id: 2,
+        img: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80'
+    }
+]
+
 const BuyItem = () => {
     const classes = useStyles()
     const matchMob = useMediaQuery('(max-width:800px)')
+    const matchMob600 = useMediaQuery('(max-width:600px)')
+    const [open, setOpen] = React.useState(false);
+    const [product, setProduct] = React.useState();
+
+    const handleOpen = (product) => {
+        console.log(product);
+        setProduct(product)
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+    const imgShow = () => {
+        return (
+
+            <div style={{ overflow: "auto", padding: !matchMob ? 20 : 5, position: 'absolute', top: matchMob600 ? '25%' : '5%', left: !matchMob ? '20%' : '0%', background: "white", width: !matchMob ? "63%" : '100%', maxHeight: "90vh" }}>
+                <img src={product?.img} width="100%" />
+            </div>
+
+
+        )
+
+
+    }
     return (
         <>
             <br />
@@ -112,18 +149,22 @@ const BuyItem = () => {
                         >
 
                             <Slider >
-                                <Slide index={0}>
-                                    <ImageWithZoom className={classes.borderRadius10} src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width={'100%'} alt="img" />
-                                </Slide>
-                                <Slide index={1}>
-                                    <ImageWithZoom className={classes.borderRadius10} src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width={'100%'} alt="img" />
-                                </Slide>
+                                {productImg.map((element, index) => {
+                                    return (
+                                        <Slide index={index}>
+                                            <ImageWithZoom onClick={() => { handleOpen(element) }} className={classes.borderRadius10} src={element.img} width={'100%'} alt="img" />
+                                        </Slide>
+                                    )
+                                })}
+
+
                             </Slider>
                             <br />
-                            <Dot slide={0} className={classes.corousal} style={{ border: 'none' }}>     <img className={classes.borderRadius10} alt="img" src="https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg" width="120px" /></Dot>
-                            <Dot slide={1} className={classes.corousal} style={{ border: 'none' }}>     <img className={classes.borderRadius10} alt="img" src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80" width="120px" /></Dot>
-
-
+                            {productImg.map((element, index) => {
+                                return (
+                                    <Dot slide={index} className={classes.corousal} style={{ border: 'none' }}>     <img className={classes.borderRadius10} alt="img" src={element.img} width="120px" /></Dot>
+                                )
+                            })}
 
 
                         </CarouselProvider>
@@ -189,6 +230,14 @@ const BuyItem = () => {
                     </div>
                 </div>
             </div>
+            <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="simple-modal-title"
+                aria-describedby="simple-modal-description"
+            >
+                {imgShow()}
+            </Modal>
         </>
     )
 }

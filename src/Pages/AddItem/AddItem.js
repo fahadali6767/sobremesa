@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useRef, useEffect } from 'react'
 import CameraAltOutlinedIcon from '@material-ui/icons/CameraAltOutlined';
+import CloseSharp from '@material-ui/icons/CloseSharp';
 import { makeStyles } from '@material-ui/core/styles';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import RemoveIcon from '@material-ui/icons/Remove';
 import AddIcon from '@material-ui/icons/Add';
 import Button from '@material-ui/core/Button';
+import Modal from '@material-ui/core/Modal';
 const useStyles = makeStyles({
     row: {
         display: 'grid',
@@ -68,16 +70,70 @@ const useStyles = makeStyles({
 const AddItem = () => {
     const classes = useStyles()
     const matchMob = useMediaQuery('(max-width:800px)')
+    const matchMob600 = useMediaQuery('(max-width:600px)')
+    const inputFileRef = useRef()
+    const [imgArr, setImgArr] = React.useState([])
+    const [open, setOpen] = React.useState(false);
+    const [product, setProduct] = React.useState();
+
+
+
+
+    const handleOpen = (product) => {
+        console.log(product);
+        setProduct(product)
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+    const imgShow = () => {
+        return (
+
+            <div style={{ overflow: "auto", padding: !matchMob ? 20 : 5, position: 'absolute', top: matchMob600 ? '25%' : '2%', left: !matchMob ? '20%' : '0%', background: "white", width: !matchMob ? "63%" : '100%', maxHeight: "90vh" }}>
+                <img src={product} width="100%" />
+            </div>
+
+
+        )
+
+
+    }
+    const handleFile = (e) => {
+        const file = e.target.files[0]
+        const reader = new FileReader();
+        reader.onload = () => {
+            setImgArr([...imgArr, reader.result])
+        };
+        reader.readAsDataURL(file);
+    }
+    const removeImg = (index) => {
+        imgArr.splice(index, 1)
+        setImgArr([...imgArr])
+    }
     return (
         <div className={classes.center}>
             <div className={matchMob ? classes.rowMob : classes.row}>
 
                 <div style={matchMob ? { justifySelf: "center", width: '100%', padding: '0 15' } : { justifySelf: "end", width: '40%' }}>
                     <h2>Adicionar item</h2>
-                    <div className={classes.photoDiv}>
+                    <div style={{ display: "inline-block" }} onClick={() => inputFileRef.current.click()} className={classes.photoDiv}>
                         <div className={classes.iconDiv}> <CameraAltOutlinedIcon style={{ color: "white", fontSize: '505%' }} /><span>Adicionar Photo</span></div>
                     </div>
+                    {imgArr?.length > 0 ? imgArr.map((element, index) => {
+                        return <> <div style={{ marginTop: 5, position: "relative", display: "flex", justifyContent: "flex-start", alignItems: "flex-start", flexDirection: 'column' }}>
+                            <img style={{ cursor: "pointer" }} onClick={() => handleOpen(element)} src={element} alt="img" width="100%" />
+                            <div onClick={() => removeImg(index)} style={{ position: "absolute", top: 0, right: 0, background: "rgba(63,63,63,0.5)" }} >
+                                <CloseSharp style={{ color: "white" }} fontSize="large" />
+                            </div>
+                        </div>
+
+                        </>
+
+                    }) : null}
                 </div>
+                <input onChange={handleFile} ref={inputFileRef} style={{ display: 'none' }} type="file" name="Image" />
                 <div style={matchMob ? { justifySelf: "start", width: '100%', marginTop: '12%' } : { justifySelf: "start", width: '60%', marginTop: '12%' }}>
                     <div style={{ width: '100%' }}>
 
@@ -165,6 +221,14 @@ const AddItem = () => {
 
                 </div>
             </div>
+            <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="simple-modal-title"
+                aria-describedby="simple-modal-description"
+            >
+                {imgShow()}
+            </Modal>
         </div >
     )
 }

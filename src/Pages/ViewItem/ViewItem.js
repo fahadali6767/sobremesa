@@ -3,12 +3,15 @@ import { makeStyles } from '@material-ui/core/styles';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import ClearIcon from '@material-ui/icons/Clear';
 import Button from '@material-ui/core/Button';
+import { CarouselProvider, Slider, Slide, Dot, ImageWithZoom } from 'pure-react-carousel';
+import 'pure-react-carousel/dist/react-carousel.es.css';
+import Modal from '@material-ui/core/Modal';
 const useStyles = makeStyles({
     row: {
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: 8,
-        width: '65%',
+        width: '83%',
         minHeight: '60vh',
         marginTop: 4,
         position: "relative",
@@ -47,10 +50,7 @@ const useStyles = makeStyles({
     },
     JustifyEnd: {
         justifySelf: 'end',
-        display: 'flex',
-        flexDirection: "column",
-        justifyContent: "flex-start",
-        alignItems: 'flex-start'
+
     },
     gridItemSecond: {
         justifySelf: 'start', marginTop: 8
@@ -73,9 +73,44 @@ const useStyles = makeStyles({
 
 
 })
+const productImg = [
+    {
+        id: 1,
+        img: 'https://www.llandudnopier.com/wp-content/uploads/2016/03/foodImg.jpg'
+    },
+    {
+        id: 2,
+        img: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?ixlib=rb-1.2.1&ixid=MXwxMjA3fDB8MHxleHBsb3JlLWZlZWR8Mnx8fGVufDB8fHw%3D&w=1000&q=80'
+    }
+]
 const ViewItem = () => {
     const classes = useStyles()
     const matchMob = useMediaQuery('(max-width:800px)')
+    const matchMob600 = useMediaQuery('(max-width:600px)')
+    const [open, setOpen] = React.useState(false);
+    const [product, setProduct] = React.useState();
+
+    const handleOpen = (product) => {
+        console.log(product);
+        setProduct(product)
+        setOpen(true);
+    };
+
+    const handleClose = () => {
+        setOpen(false);
+    };
+    const imgShow = () => {
+        return (
+
+            <div style={{ overflow: "auto", padding: !matchMob ? 20 : 5, position: 'absolute', top: matchMob600 ? '25%' : '5%', left: !matchMob ? '20%' : '0%', background: "white", width: !matchMob ? "63%" : '100%', maxHeight: "90vh" }}>
+                <img src={product?.img} width="100%" />
+            </div>
+
+
+        )
+
+
+    }
     return (
         <div className={classes.center}>
             <div className={matchMob ? classes.addItemHeadingMob : classes.addItemHeading}>
@@ -86,9 +121,51 @@ const ViewItem = () => {
             <br />
             <div className={matchMob ? classes.rowMob : classes.row}>
 
-                <div className={classes.JustifyEnd}>
-                    <div className={matchMob ? classes.imgDivMob : classes.imgDiv}>
-                        <img style={{ borderRadius: 10 }} src={"https://lh3.googleusercontent.com/proxy/nJb9ejpUhmNpLIj-6Hxqs00NSkfa7Bx2DYeFLt3S56sy7r5iHewwK_ePWZAZdx8V_N7H6bw0dH4VQ7arvXnHgApPQOziZSVyjfi3AaAJP9NSLa7aEQDJqC-40DfL5atfJZYZO9o"} alt="img" width="100%" />
+                <div style={{ width: '70%', height: "100%" }} className={classes.JustifyEnd}>
+
+                    <CarouselProvider
+
+                        naturalSlideWidth={400}
+                        naturalSlideHeight={280}
+                        totalSlides={3}
+                        visibleSlides={1}
+
+
+                    >
+
+                        <Slider >
+                            {productImg.map((element, index) => {
+                                return (
+                                    <Slide index={index}>
+
+                                        <ImageWithZoom onClick={() => { handleOpen(element) }} className={classes.borderRadius10} src={element.img} width={'100%'} alt="img" />
+                                        <div style={{ position: 'absolute', top: 5, left: 5, color: "white", display: "flex", justifyContent: "center", alignItems: "center", padding: 4, borderRadius: '50%', backgroundColor: 'rgb(253,1,114)' }}>
+                                            <ClearIcon fontSize="normal" />
+                                        </div>
+                                    </Slide>
+                                )
+                            })}
+
+
+                        </Slider>
+                        <br />
+                        {
+                            productImg.map((element, index) => {
+                                return (<div style={{ position: "relative", display: "inline-block" }}>
+                                    <Dot slide={index} className={classes.corousal} style={{ border: 'none' }}>     <img className={classes.borderRadius10} alt="img" src={element.img} width="120px" /></Dot>
+                                    <div style={{ position: 'absolute', top: 5, left: 5, color: "white", display: "flex", justifyContent: "center", alignItems: "center", padding: 4, borderRadius: '50%', backgroundColor: 'rgb(253,1,114)' }}>
+                                        <ClearIcon fontSize="normal" />
+                                    </div>
+                                </div>
+                                )
+                            })
+                        }
+
+
+                    </CarouselProvider>
+
+                    {/* <div className={matchMob ? classes.imgDivMob : classes.imgDiv}>
+                        <img style={{ borderRadius: 10 }} src={"https://funcakes.com/content/uploads/2019/11/FunCakes-recept-mega-cupcake-taart-website-1-960x960-c-default.jpg"} alt="img" width="100%" />
                         <div style={{ position: 'absolute', top: 5, left: 5, color: "white", display: "flex", justifyContent: "center", alignItems: "center", padding: 4, borderRadius: '50%', backgroundColor: 'rgb(253,1,114)' }}>
                             <ClearIcon fontSize="large" />
                         </div>
@@ -98,7 +175,7 @@ const ViewItem = () => {
                         <div style={{ position: 'absolute', top: 5, left: 5, color: "white", display: "flex", justifyContent: "center", alignItems: "center", padding: 4, borderRadius: '50%', backgroundColor: 'rgb(253,1,114)' }}>
                             <ClearIcon fontSize="large" />
                         </div>
-                    </div>
+                    </div> */}
                 </div>
                 <div className={matchMob ? classes.gridItemSecondMob : classes.gridItemSecond}>
                     <span style={{ fontSize: 24, fontWeight: "bold" }}>Mini Pudim</span><br />
@@ -120,6 +197,14 @@ const ViewItem = () => {
                 </div>
 
             </div>
+            <Modal
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="simple-modal-title"
+                aria-describedby="simple-modal-description"
+            >
+                {imgShow()}
+            </Modal>
         </div>
     )
 }
